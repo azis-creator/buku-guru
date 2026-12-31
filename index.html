@@ -169,7 +169,7 @@ const u=HOST.use;HOST.use=async n=>n==='mcp'?(HOST.drive?mc:null):u(n);
 })();
 </script>
 <script>
-{
+(()=>{
 const IK=document.getElementById('lg').getAttribute('src');const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const MON=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],DAY=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const ST={H:'Hadir',S:'Sakit',I:'Izin',A:'Alpa'},SK=['H','S','I','A'];
@@ -604,7 +604,7 @@ let baseU=[];function base(){baseU.forEach(f=>f());baseU=COLS.filter(c=>!SEMC.in
 async function start(h){h=h||{};if(h.ui)Object.assign(ui,h.ui);if(h.dr)Object.assign(dr,h.dr);if(h.demo){demo=true;seed()}fix();draw();const re=()=>{if(h.d){const x=h.d;if(x.i&&!Object.values(data).some(m=>m.has(x.i)||[...m.values()].some(v=>v.cols?.some(c=>c.id===x.i)))&&!demo)return;h.d=null;open(x.v,x.i,x.s,x.vals)}};
  db=await HOST.use('db')||null;if(!db){dbState='none';stat();draw();if(demo)re();return}dbState='on';if(!demo){base();subSem()}let k=0;const t=setInterval(()=>{if(demo||(ok.classes&&ok.students&&ok.attendance&&ok.scores&&ok.journal&&ok.subjects&&ok.notes)){clearInterval(t);re()}else if(++k>60)clearInterval(t)},200)}
 start({});
-}
+})();
 </script>
 </body>
 </html>
